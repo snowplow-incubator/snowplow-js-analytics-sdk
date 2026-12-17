@@ -54,6 +54,13 @@ export function handler(input: any) {
 
 Returns decoded [Snowplow enriched event](https://github.com/snowplow/snowplow/wiki/canonical-event-model).
 
+## Releasing
+1. Update the version in `package.json` and add the changes to `CHANGELOG`.
+2. Once that is on `master`, publish a GitHub release with a tag equal to the version, such as `0.4.1`.
+3. The `Publish` workflow tests and packs the release, then waits for someone else to approve the `release` environment before it publishes to npm.
+
+npm trusts this repository through a [trusted publisher](https://docs.npmjs.com/trusted-publishers) tied to `publish.yaml` and the `release` environment. Renaming either one breaks publishing until the trusted publisher is recreated.
+
 ## Links
 - [Canonical Event Model](https://github.com/snowplow/snowplow/wiki/canonical-event-model)
 - [Snowplow Analytics SDK](https://github.com/snowplow/snowplow/wiki/Snowplow-Analytics-SDK)
