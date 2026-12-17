@@ -36,6 +36,8 @@ export default [
     plugins: [
       typescript({
         clean: true,
+        // The plugin's default pattern matches nothing with picomatch 2.3.2.
+        include: ['**/*.ts'],
         tsconfigOverride: {
           compilerOptions: { removeComments: true },
         },
